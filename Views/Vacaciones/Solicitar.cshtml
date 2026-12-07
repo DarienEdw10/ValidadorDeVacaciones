@@ -1,0 +1,137 @@
+@model SVacaciones.Models.SolicitudVacacionesModel
+
+@{
+    ViewData["Title"] = "Solicitud de Vacaciones";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-primary text-white p-3">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-calendar-check me-2"></i>GESTION DE VACACIONES</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <!-- Sección Plantillas de Ejemplo -->
+                    <div class="p-3 mb-4 bg-light rounded-3 border">
+                        <h6 class="fw-bold text-secondary mb-2">
+                            <i class="bi bi-file-earmark-arrow-down me-1"></i> Archivos de Muestra
+                        </h6>
+                        <p class="small text-muted mb-3">Descargue las plantillas oficiales, complete la información y vuelva a cargarlas respetando el nombre exacto de cada archivo:</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-action="DescargarPlantilla" asp-route-tipo="solicitud" class="btn btn-outline-primary btn-sm rounded-pill">
+                                <i class="bi bi-download me-1"></i> Solicitud de vacaciones
+                            </a>
+                            <a asp-action="DescargarPlantilla" asp-route-tipo="saldo" class="btn btn-outline-primary btn-sm rounded-pill">
+                                <i class="bi bi-download me-1"></i> Saldo de Vacaciones
+                            </a>
+                            <a asp-action="DescargarPlantilla" asp-route-tipo="ausentismos" class="btn btn-outline-primary btn-sm rounded-pill">
+                                <i class="bi bi-download me-1"></i> Reporte de Ausentismos
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Principal -->
+                    <form asp-action="Solicitar" method="post" enctype="multipart/form-data">
+
+                        <!-- Fechas de Periodo Vacacional -->
+                        <div class="row g-3 mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold"><i class="bi bi-calendar-event me-1"></i>Fecha de Inicio de Vacaciones</label>
+                                <input asp-for="FechaInicio" type="date" class="form-control form-control-lg" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold"><i class="bi bi-calendar2-check me-1"></i>Fecha Fin de Vacaciones</label>
+                                <input asp-for="FechaFin" type="date" class="form-control form-control-lg" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" required />
+                            </div>
+                        </div>
+
+                        <!-- Nota de Validación -->
+                        <div class="mb-4">
+                            <small class="text-danger fw-bold">
+                                <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                                Selección de periodo de vacaciones: NO DEBE SELECCIONAR EL PERIODO VACACIONAL EL MISMO DÍA DE LA SOLICITUD.
+                            </small>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <!-- SECCIÓN 1: Solicitud de Vacaciones (.xlsx) con Fecha de Solicitud incorporada -->
+                        <div class="p-3 mb-3 bg-light rounded border">
+                            <label class="form-label fw-bold text-dark mb-2">
+                                <i class="bi bi-file-earmark-excel text-success me-1"></i>1. Solicitud de Vacaciones (.xlsx)
+                            </label>
+                            
+                            <div class="row g-3 align-items-center mb-2">
+                                <div class="col-md-7">
+                                    <input asp-for="Archivo1" type="file" class="form-control" accept=".xlsx, .xls" required />
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white text-secondary fw-bold">
+                                            <i class="bi bi-calendar-check me-1"></i>Fecha Solicitud
+                                        </span>
+                                        <input asp-for="FechaSolicitud" type="date" class="form-control" required />
+                                    </div>
+                                </div>
+                            </div>
+                            <small class="text-muted d-block">Seleccione el archivo Excel de solicitud e indique la fecha en la que se elabora el documento.</small>
+                        </div>
+
+                        <!-- SECCIÓN 2: Saldo de Vacaciones (.xlsx) -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"><i class="bi bi-file-earmark-excel text-success me-1"></i>2. Saldo de Vacaciones (.xlsx)</label>
+                            <input asp-for="Archivo2" type="file" class="form-control" accept=".xlsx, .xls" required />
+                        </div>
+
+                        <!-- SECCIÓN 3: Reporte de Ausentismos (.xlsx) -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold"><i class="bi bi-file-earmark-excel text-success me-1"></i>3. Reporte de Ausentismos (.xlsx)</label>
+                            <input asp-for="Archivo3" type="file" class="form-control" accept=".xlsx, .xls" required />
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-md-content-end">
+                            <button type="submit" class="btn btn-success btn-lg px-5">
+                                <i class="bi bi-send me-1"></i> Enviar Solicitud
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            @if (TempData["Exito"] != null)
+            {
+                <text>
+                Swal.fire({
+                    icon: 'success',
+                    title: '¡Envío Exitoso!',
+                    text: '@Html.Raw(TempData["Exito"])',
+                    confirmButtonColor: '#198754'
+                });
+                </text>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <text>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error en la validación',
+                    text: '@Html.Raw(TempData["Error"])',
+                    confirmButtonColor: '#dc3545'
+                });
+                </text>
+            }
+        });
+    </script>
+}
