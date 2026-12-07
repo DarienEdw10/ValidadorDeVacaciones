@@ -1,0 +1,56 @@
+.calendario-mes {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 1rem;
+}
+
+.calendario-encabezado {
+    font-weight: 600;
+    text-align: center;
+    font-size: .8rem;
+    color: #6c757d;
+    padding: 2px 0;
+}
+
+.calendario-dia {
+    min-height: 74px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 4px;
+    font-size: .72rem;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.calendario-dia.vacio {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.calendario-dia.con-solicitudes {
+    background-color: #e6f4ea;
+    border-color: #a8d5b5;
+}
+
+.calendario-dia.encimado {
+    background-color: #fdecea;
+    border-color: #f1948a;
+}
+
+.calendario-dia .numero-dia {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.calendario-dia .empleado-tag {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendario-dia.encimado .empleado-tag {
+    color: #a94442;
+    font-weight: 600;
+}
